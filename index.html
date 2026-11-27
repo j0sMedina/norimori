@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoriMori · Nohelia, diseñadora gráfica</title>
+  <meta name="description" content="Portafolio de Nohelia, diseñadora gráfica e ilustradora. Diseño de marca, redes sociales, ilustración y diseño editorial.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/chicken-pie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-home">
+  <header class="header header--home">
+    <a class="header__logo" href="index.html" aria-label="NoriMori, inicio">
+      <img src="assets/img/logo-lila.svg" alt="NoriMori" width="527" height="107">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-home">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav-home" aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="#">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero__title anim-in" style="--d:.1s">
+        <span class="sr-only">Hola, soy Nohelia. Diseño ideas que toman forma</span>
+        <img src="assets/img/titulo-home.svg" alt="" width="474" height="283">
+        <img class="hero__star" src="assets/img/estrella-titulo.svg" alt="">
+      </h1>
+      <p class="hero__text anim-in" style="--d:.35s">Diseñadora gráfica enfocada en crear <br class="d-br">proyectos visuales que conecten, comuniquen <br class="d-br">y dejen huella.</p>
+      <a class="btn hero__btn anim-in" style="--d:.5s" href="#">Ver mi trabajo</a>
+      <!-- Para poner la ilustración: cambiar el <span> por
+           <img src="assets/img/ilustracion.jpg" alt="Ilustración de Nohelia"> -->
+      <div class="hero__art anim-in anim-in--fade" style="--d:.25s"><span>Ilustración</span></div>
+    </section>
+
+    <section class="services" aria-labelledby="servicios">
+      <h2 class="services__title reveal" id="servicios">
+        <span class="sr-only">Servicios</span>
+        <img src="assets/img/titulo-servicios.svg" alt="" width="520" height="113">
+      </h2>
+      <p class="services__intro reveal" style="--d:.1s">Cada proyecto es una nueva oportunidad para crear algo extraordinario. <br class="d-br">Explora los servicios que ofrezco y descubre cómo podemos dar vida a tus ideas.</p>
+
+      <div class="cards">
+        <article class="card reveal" style="--d:0.10s">
+          <div class="card__icon card__icon--marca"><img src="assets/icons/diseno-marca.svg" alt=""></div>
+          <h3>Diseño de Marca</h3>
+          <p>Logotipos, identidad visual<br>y todo lo que tu marca<br>necesita para destacar.</p>
+        </article>
+        <article class="card reveal" style="--d:0.22s">
+          <div class="card__icon card__icon--redes"><img src="assets/icons/redes-sociales.svg" alt=""></div>
+          <h3>Redes Sociales</h3>
+          <p>Piezas gráficas, plantillas<br>y contenido visual que<br>comunica tu esencia.</p>
+        </article>
+        <article class="card reveal" style="--d:0.34s">
+          <div class="card__icon card__icon--ilus"><img src="assets/icons/ilustracion.svg" alt=""></div>
+          <h3>Ilustración</h3>
+          <p>Ilustraciones originales<br>y personalizadas para<br>proyectos especiales.</p>
+        </article>
+        <article class="card reveal" style="--d:0.46s">
+          <div class="card__icon card__icon--edit"><img src="assets/icons/diseno-editorial.svg" alt=""></div>
+          <h3>Diseño Editorial</h3>
+          <p>Portadas, afiches, revistas<br>y material impreso o digital.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="footer__brand">
+      <img src="assets/img/logo-lila-vertical.svg" alt="NoriMori" width="379" height="181">
+      <p class="footer__tagline">Diseño <img src="assets/icons/estrella-crema.svg" alt=""> Creatividad <img src="assets/icons/estrella-crema.svg" alt=""> Arte</p>
+    </div>
+
+    <img class="footer__sep footer__sep--1" src="assets/icons/separador.svg" alt="">
+    <ul class="footer__links">
+      <li><img src="assets/icons/estrella.svg" alt=""><a href="sobre-mi.html">Sobre Mí</a></li>
+      <li><img src="assets/icons/estrella.svg" alt=""><a href="#">Proyectos</a></li>
+      <li><img src="assets/icons/estrella.svg" alt=""><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <img class="footer__sep footer__sep--2" src="assets/icons/separador.svg" alt="">
+    <div class="footer__place-col">
+      <h2>Ubicación</h2>
+      <p class="footer__place"><img src="assets/icons/ubicacion.svg" alt=""><span>San José, San Pedro,<br>Costa Rica</span></p>
+    </div>
+
+    <img class="footer__sep footer__sep--3" src="assets/icons/separador.svg" alt="">
+    <div class="footer__contact-col">
+      <h2>Contacto</h2>
+      <!-- TODO: poner el link real de Facebook -->
+      <ul class="footer__social">
+        <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt=""></a></li>
+        <li><a href="https://www.instagram.com/norimori_studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a></li>
+        <li><a href="https://wa.me/50686654665" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt=""></a></li>
+      </ul>
+    </div>
+
+    <p class="footer__legal">Políticas Términos y Condiciones</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
