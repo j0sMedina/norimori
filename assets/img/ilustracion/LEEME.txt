@@ -1,0 +1,3 @@
+plana.png     -> ilustracion completa en una sola imagen (sin animar). No se usa en la pagina, se guarda por si hace falta.
+base.png      -> ilustracion con huecos donde van las piezas que se mueven.
+cascabel-*.png, mano.png -> piezas animadas (base + piezas en reposo = plana.png, identico).
