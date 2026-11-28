@@ -102,7 +102,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   margin: 3.2rem -1.2rem 0; position: relative; z-index: 1; rotate: -2.5deg;
 }
 .hero__art img { display: block; width: 100%; height: auto; }
-.art { position: relative; }
+.art { position: relative; transform-origin: 50% 88%; }
 .hero__art .art__p { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: auto; transform-origin: var(--ox) var(--oy); }
 
 /* ---------- Home: servicios ---------- */
@@ -346,10 +346,14 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 }
 /* Ilustración animada: movimientos mínimos y lentos. Cada pieza gira sobre su punto de unión. */
 @media (prefers-reduced-motion: no-preference) {
+  .art { animation: respirar 7s ease-in-out 1.4s infinite; }
   .art__bell--l { animation: tintineo 3.4s ease-in-out 1.6s infinite; }
   .art__bell--r { animation: tintineo 4.1s ease-in-out 2.3s infinite reverse; }
   .art__hand    { animation: mano 5.6s ease-in-out 1.8s infinite; }
 }
+/* Sube muy poco y lento: se estira hacia arriba desde la línea del brazo, que queda fija sobre el separador
+   (así nunca se ve el fondo lila entre el brazo y la diagonal). */
+@keyframes respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
 @keyframes tintineo { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
 @keyframes mano     { 0%, 100% { transform: rotate(0); }      50% { transform: rotate(1.6deg); } }
 
