@@ -169,7 +169,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 
 /* ---------- Footer ---------- */
 .footer { position: relative; background: var(--morado); color: var(--crema); padding: 4rem 2.4rem 2.4rem; display: grid; gap: 3.2rem; justify-items: center; text-align: center; }
-.footer__brand > img { width: 20rem; margin: 0 auto; }
+.footer__brand > img, .footer__brand > .logo-v { display: block; width: 20rem; height: auto; margin: 0 auto; }
 .footer__tagline { margin-top: 1.6rem; font-size: 1.9rem; display: flex; align-items: center; justify-content: center; gap: .9rem; }
 .footer__tagline img { width: .95rem; }
 .footer__sep { display: none; }
@@ -268,7 +268,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   .page-sobre .footer { height: 25.6rem; }
   .footer > * { position: absolute; }
   .footer__brand { left: 4.27rem; top: 3.4rem; width: 31rem; }
-  .footer__brand > img { width: 23.3rem; margin: 0 0 0 3.63rem; }
+  .footer__brand > img, .footer__brand > .logo-v { width: 23.3rem; margin: 0 0 0 3.63rem; }
   .footer__tagline { justify-content: flex-start; margin-top: 0; position: absolute; left: 0; top: 14.1rem; font-size: 2.29rem; line-height: 2.75rem; white-space: nowrap; gap: .75rem; }
   .footer__sep { display: block; top: 1.6rem; width: 3.1rem; height: 21rem; }
   .footer__sep--1 { left: 39.45rem; }
@@ -426,4 +426,64 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 @keyframes pulso {
   0%, 70%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(255, 236, 170, 0)); scale: 1; }
   35%           { filter: brightness(1.25) drop-shadow(0 0 4px rgba(255, 236, 170, .95)); scale: 1.08; }
+}
+
+/* =========================================================
+   APERTURA (solo Inicio): pantalla morada con el logo.
+   El ojo abierto parpadea, suelta un destello al cerrarse y
+   el fondo se abre en círculo desde el ojo mostrando la página.
+   Los efectos de entrada de la página esperan a que termine.
+   Se desactiva con "reducir movimiento" y si no hay JS.
+   ========================================================= */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.intro { display: none; }
+html.intro-on { overflow: hidden; }
+html.intro-on .intro, html.intro-closing .intro {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000;
+  background: var(--morado);
+  --r: 0px; --ex: 50%; --ey: 50%;
+}
+.intro__logo { display: block; width: min(76vw, 60rem); height: auto; opacity: 0; transform: scale(.94); overflow: visible; }
+.nm-ojo { transform-box: fill-box; transform-origin: center; }
+.nm-guino { opacity: 0; }
+.nm-chispa { fill: #fff1bd; stroke: #c5a45e; stroke-width: .5; stroke-linejoin: round; opacity: 0;
+  transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 2px rgba(255, 236, 170, .95)); }
+.nm-chispas { pointer-events: none; }
+
+/* 1) aparece el logo con el ojo abierto */
+.intro--play .intro__logo { animation: intro-entra .7s cubic-bezier(.22, 1, .36, 1) forwards; }
+/* 2) parpadeo: el ojo baja y se cierra en el guiño; destello */
+.intro--play .nm-ojo   { animation: intro-ojo .5s ease-in .95s forwards; }
+.intro--play .nm-guino { animation: intro-guino .35s ease-out 1.2s forwards; }
+.intro--play .nm-chispa--1 { animation: intro-chispa .8s ease-out 1.12s forwards; }
+.intro--play .nm-chispa--2 { animation: intro-chispa .7s ease-out 1.26s forwards; }
+.intro--play .nm-chispa--3 { animation: intro-chispa .7s ease-out 1.34s forwards; }
+/* 3) se abre un círculo desde el ojo y aparece la página */
+.intro--out {
+  -webkit-mask-image: radial-gradient(circle at var(--ex) var(--ey), transparent calc(var(--r) - 6vmin), #000 var(--r));
+          mask-image: radial-gradient(circle at var(--ex) var(--ey), transparent calc(var(--r) - 6vmin), #000 var(--r));
+  animation: intro-abre 1s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+.intro--out .intro__logo { animation: intro-sale 1s ease-in forwards; }
+.intro--fade { animation: intro-desvanece .7s ease forwards; }   /* navegadores sin @property */
+
+@keyframes intro-entra { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-ojo {
+  0%   { transform: none;        opacity: 1; }
+  55%  { transform: scaleY(.12);  opacity: 1; }
+  100% { transform: scaleY(.04);  opacity: 0; }
+}
+@keyframes intro-guino { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-chispa {
+  0%   { opacity: 0; transform: scale(0) rotate(0); }
+  35%  { opacity: 1; transform: scale(1.15) rotate(35deg); }
+  100% { opacity: 0; transform: scale(.2) rotate(90deg); }
+}
+@keyframes intro-abre { from { --r: 0px; } to { --r: 160vmax; } }
+@keyframes intro-sale { from { transform: scale(1); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes intro-desvanece { to { opacity: 0; } }
+
+/* la página espera: sus animaciones de entrada arrancan cuando termina la apertura */
+html.intro-on .anim-in, html.intro-on .hero__star, html.intro-on .art, html.intro-on .art__p, html.intro-on .deco img {
+  animation-play-state: paused !important;
 }
