@@ -102,6 +102,8 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   margin: 3.2rem -1.2rem 0; position: relative; z-index: 1; rotate: -2.5deg;
 }
 .hero__art img { display: block; width: 100%; height: auto; }
+.art { position: relative; }
+.hero__art .art__p { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: auto; transform-origin: var(--ox) var(--oy); }
 
 /* ---------- Home: servicios ---------- */
 .services { position: relative; padding: 3.6rem 2.4rem 6rem; }
@@ -342,6 +344,17 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   .deco img { animation: titilar var(--du, 5s) ease-in-out var(--dl, 0s) infinite; will-change: transform, opacity; }
   .deco img.e4 { animation-name: destello; }
 }
+/* Ilustración animada: movimientos mínimos y lentos. Cada pieza gira sobre su punto de unión. */
+@media (prefers-reduced-motion: no-preference) {
+  .art { animation: respirar 6.5s ease-in-out 1.4s infinite; }
+  .art__bell--l { animation: tintineo 3.4s ease-in-out 1.6s infinite; }
+  .art__bell--r { animation: tintineo 4.1s ease-in-out 2.3s infinite reverse; }
+  .art__hand    { animation: mano 5.6s ease-in-out 1.8s infinite; }
+}
+@keyframes respirar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.7%); } }
+@keyframes tintineo { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes mano     { 0%, 100% { transform: rotate(0); }      50% { transform: rotate(1.6deg); } }
+
 /* estrella de 8 puntas: se mece y respira */
 @keyframes titilar {
   0%, 100% { transform: translateY(0) rotate(0) scale(1);        opacity: .8;  filter: drop-shadow(0 0 0 rgba(255, 236, 170, 0)); }

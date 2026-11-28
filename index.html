@@ -40,7 +40,16 @@
       </h1>
       <p class="hero__text anim-in" style="--d:.35s">Diseñadora gráfica enfocada en crear <br class="d-br">proyectos visuales que conecten, comuniquen <br class="d-br">y dejen huella.</p>
       <a class="btn hero__btn anim-in" style="--d:.5s" href="#">Ver mi trabajo</a>
-      <div class="hero__art anim-in anim-in--fade" style="--d:.25s"><img src="assets/img/ilustracion-home.png" alt="Ilustración de Nohelia vestida de arlequín, apoyando la cara en la mano" width="1285" height="1224"></div>
+      <div class="hero__art anim-in anim-in--fade" style="--d:.25s">
+        <!-- Ilustración en piezas: la base fija + cascabeles y mano que se mueven suave (ver css, "Ilustración animada").
+             --l --t --w = posición y tamaño en %, --ox --oy = punto de giro -->
+        <div class="art">
+          <img class="art__base" src="assets/img/ilustracion/base.png" alt="Ilustración de Nohelia vestida de arlequín, apoyando la cara en la mano" width="1285" height="1224">
+          <img class="art__p art__bell art__bell--l" src="assets/img/ilustracion/cascabel-izq.png" alt="" aria-hidden="true" style="--l:12.529%;--t:28.84%;--w:6.459%;--ox:78.31%;--oy:4.71%">
+          <img class="art__p art__bell art__bell--r" src="assets/img/ilustracion/cascabel-der.png" alt="" aria-hidden="true" style="--l:76.965%;--t:19.608%;--w:6.459%;--ox:22.89%;--oy:-2.41%">
+          <img class="art__p art__hand" src="assets/img/ilustracion/mano.png" alt="" aria-hidden="true" style="--l:43.969%;--t:88.562%;--w:16.498%;--ox:89.62%;--oy:17.91%">
+        </div>
+      </div>
       <!-- Estrellas: --x --y --w = escritorio · --mx --my --mw = celular · --du/--dl = ritmo de la animación -->
       <div class="deco" aria-hidden="true">
         <img class="e8" src="assets/img/deco-estrella.svg"  alt="" style="--x:5.9%;--y:9.5%;--w:3.4rem;--mx:5%;--my:3.5%;--mw:2.2rem;--du:5.2s;--dl:.2s">
