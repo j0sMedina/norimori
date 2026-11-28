@@ -20,6 +20,7 @@
   --crema: #f8f3ea;
   --negro: #292333;
   --tinta: #1a1a1a;
+  --aw: min(100vw - 2.4rem, 64rem); /* ancho de la ilustración del hero en celular/tablet */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -96,12 +97,12 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 .hero__btn { margin-top: 2.8rem; }
 /* Celular: ilustración grande, inclinada y con el brazo por encima del corte diagonal */
 .hero__art {
-  margin: 3.2rem -1.2rem -4.4rem; position: relative; z-index: 1; rotate: -2.5deg;
+  margin: 3.2rem -1.2rem calc(-4.4rem - var(--aw) * .1); position: relative; z-index: 1; rotate: -2.5deg;
 }
 .hero__art img { display: block; width: 100%; height: auto; }
 
 /* ---------- Home: servicios ---------- */
-.services { position: relative; padding: 8rem 2.4rem 6rem; }
+.services { position: relative; padding: calc(8rem + var(--aw) * .1) 2.4rem 6rem; }
 .services__title img { width: 20rem; }
 .services__intro { margin-top: 2.4rem; font-size: 1.7rem; line-height: 1.25; }
 .cards { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); gap: 1.6rem; }
