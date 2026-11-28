@@ -1,4 +1,4 @@
-# NoriMori · Nohelia
+﻿# NoriMori · Nohelia
 
 Mini web tipo portafolio/CV. HTML + CSS puro, sin build.
 
@@ -8,7 +8,7 @@ Mini web tipo portafolio/CV. HTML + CSS puro, sin build.
 - `js/main.js` → menú hamburguesa en celular
 
 ## Pendientes
-- [ ] Ilustración del hero: en `index.html`, cambiar el `<span>Ilustración</span>` por un `<img>`.
+- [x] Ilustración del hero: en `index.html`, cambiar el `<span>Ilustración</span>` por un `<img>`.
 - [ ] Link de Facebook (footer de las 2 páginas). Instagram y WhatsApp ya están.
 - [ ] Página de Proyectos (por ahora los links van a `#`).
 

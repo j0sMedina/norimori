@@ -75,21 +75,24 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 
 /* ---------- Home: hero ---------- */
 .hero {
-  position: relative;
-  background: var(--violeta) url("../assets/img/textura-hero.jpg") center / cover;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 0 100%);
+  position: relative; z-index: 1;
   padding: 4rem 2.4rem 7rem;
 }
+/* El fondo va aparte para que la ilustración pueda salirse del corte diagonal */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--violeta) url("../assets/img/textura-hero.jpg") center / cover;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 0 100%);
+}
+.hero__deco { display: none; }
 .hero__title { position: relative; width: min(100%, 42rem); }
 .hero__title img:not(.hero__star) { width: 100%; }
 .hero__text { margin-top: 2.4rem; font-weight: 600; font-size: 1.7rem; line-height: 1.25; color: var(--negro); max-width: 46rem; }
 .hero__btn { margin-top: 2.8rem; }
 .hero__art {
-  margin-top: 3.6rem; aspect-ratio: 741 / 649; background: var(--negro);
-  display: grid; place-items: center;
-  color: var(--crema); font-weight: 300; font-size: clamp(3.2rem, 10vw, 8rem); letter-spacing: -.01em;
+  margin-top: 3.6rem; position: relative; z-index: 1;
 }
-.hero__art img { width: 100%; height: 100%; object-fit: cover; }
+.hero__art img { display: block; width: 100%; height: auto; }
 
 /* ---------- Home: servicios ---------- */
 .services { padding: 3.6rem 2.4rem 6rem; }
@@ -196,13 +199,22 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   .nav a { padding: 0; font-size: 1.64rem; }
 
   /* Hero */
-  .hero { height: 79.7rem; padding: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5.2rem), 0 100%); }
+  .hero { height: 79.7rem; padding: 0; }
+  .hero::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5.2rem), 0 100%); }
+  .hero__deco { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .hero__deco img { position: absolute; width: 3.4rem; }
+  .hero__deco .d1 { left: 6.2%; top: 9%; }
+  .hero__deco .d2 { left: 46.5%; top: 9.5%; width: 4.4rem; }
+  .hero__deco .d3 { left: 24.5%; top: 55%; width: 4.2rem; }
+  .hero__deco .d4 { left: 3%; top: 80%; width: 4.4rem; }
+  .hero__deco .d5 { left: 33%; top: 85%; }
+  .hero__deco .d6 { left: 88.5%; top: 39%; width: 4.6rem; }
+  .hero__deco .d7 { left: 91.5%; top: 10%; }
   .hero__title { position: absolute; left: 12.7rem; top: 15.1rem; width: 47.4rem; }
   .hero__title img:not(.hero__star) { width: 100%; }
   .hero__text { position: absolute; left: 12.7rem; top: 50.3rem; margin: 0; max-width: none; font-size: 1.9rem; line-height: 2.28rem; }
   .hero__btn { position: absolute; left: 14.3rem; top: 63.5rem; margin: 0; width: 22.7rem; height: 7rem; padding: 0; font-size: 2.2rem; }
-  .hero__art { position: absolute; left: 67.5rem; top: 7.8rem; width: 74.1rem; height: 64.9rem; margin: 0; aspect-ratio: auto; display: block; font-size: 7.26rem; }
-  .hero__art span { position: absolute; left: 18.8rem; top: 22.1rem; line-height: 1; }
+  .hero__art { position: absolute; left: 66rem; top: 3.4rem; width: 76rem; margin: 0; }
 
   /* Servicios */
   .services { position: relative; height: 83.4rem; padding: 0; }
