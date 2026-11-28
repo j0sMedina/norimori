@@ -21,7 +21,7 @@
   --negro: #292333;
   --tinta: #1a1a1a;
   --aw: min(100vw - 2.4rem, 64rem); /* ancho de la ilustración del hero en celular/tablet */
-  --ov: calc(var(--aw) * .1);       /* cuánto sobresale la ilustración por debajo del fondo lila */
+  --ov: calc(var(--aw) * .14);       /* cuánto sobresale la ilustración por debajo del fondo lila */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
