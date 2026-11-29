@@ -14,7 +14,7 @@ Mini web tipo portafolio/CV. HTML + CSS puro, sin build.
 - [x] Ilustración del hero: en `index.html`, cambiar el `<span>Ilustración</span>` por un `<img>`.
 - [ ] Link de Facebook (footer de las 2 páginas). Instagram y WhatsApp ya están.
 - [x] Páginas de Proyectos y Contacto.
-- [ ] Conectar el formulario de Contacto a Google Forms: pegar el enlace `/formResponse` en `data-google-form` y los `entry.…` de cada pregunta en `data-entry` (`contacto/index.html`).
+- [x] Formulario de Contacto conectado a Google Forms (``data-google-form`` y ``data-entry`` en ``contacto/index.html``).
 
 ## Publicar gratis en GitHub Pages (con tu cuenta)
 1. Entrá a GitHub y creá un repositorio **público** nuevo (botón **New**).
