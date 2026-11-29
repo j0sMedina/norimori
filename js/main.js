@@ -103,31 +103,31 @@ if ('IntersectionObserver' in window) {
   }
 })();
 
-// Formulario de Contacto: se envía con Web3Forms (sin servidor propio)
+// Formulario de Contacto: envía las respuestas a un Google Form (sin servidor propio).
+// La configuración (enlace y entry.* de cada pregunta) está en contacto/index.html.
 (() => {
   const form = document.getElementById('contact-form');
   if (!form) return;
   const btn = form.querySelector('.cform__btn');
   const msg = form.querySelector('.cform__msg');
   const say = (text, kind) => { msg.textContent = text; msg.className = 'cform__msg' + (kind ? ' is-' + kind : ''); };
+  const campos = [...form.querySelectorAll('[data-entry]')];
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (form.elements.botcheck && form.elements.botcheck.checked) return;      // antispam
-    if (/^PEGAR_/.test(form.elements.access_key.value)) {
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;      // antispam (casilla oculta)
+    const url = form.dataset.googleForm;
+    if (/PEGAR_/.test(url) || campos.some((c) => /PEGAR_/.test(c.dataset.entry))) {
       say('El formulario todavía no está conectado. Escríbeme por WhatsApp o correo.', 'error');
       return;
     }
+    const datos = new URLSearchParams();
+    campos.forEach((c) => datos.append(c.dataset.entry, c.value.trim()));
     btn.disabled = true; say('Enviando…');
     try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
-      });
-      const data = await res.json();
-      if (res.ok && data.success) { form.reset(); say('¡Mensaje enviado! Gracias, te respondo pronto.', 'ok'); }
-      else say('No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp.', 'error');
+      // Google no responde con CORS: "no-cors" envía igual, pero no se puede leer la respuesta
+      await fetch(url, { method: 'POST', mode: 'no-cors', body: datos });
+      form.reset(); say('¡Mensaje enviado! Gracias, te respondo pronto.', 'ok');
     } catch (err) {
       say('No se pudo enviar. Revisa tu conexión e intenta de nuevo.', 'error');
     }
