@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · NoriMori</title>
+  <meta name="description" content="Hablemos: escríbele a NoriMori Studio por correo, WhatsApp o Instagram.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon.png">
+  <link rel="preload" href="../assets/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/chicken-pie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page-sobre page-contacto">
+  <div class="sheet">
+  <header class="header header--sobre">
+    <a class="header__logo" href="../" aria-label="NoriMori, inicio">
+      <img src="../assets/img/logo-morado.svg" alt="NoriMori" width="527" height="107">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-pag">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav-pag" aria-label="Principal">
+      <ul>
+        <li><a href="../">Inicio</a></li>
+        <li><a href="../sobre-mi/">Sobre mí</a></li>
+        <li><a href="../proyectos/">Proyectos</a></li>
+        <li><a href="../contacto/" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <main class="contact">
+      <h1 class="ptitle ptitle--contact anim-in" style="--d:.1s">¿Tienes una idea <br class="d-br">en mente?</h1>
+      <p class="contact__lead anim-in" style="--d:.25s">Hablemos, me encantaría ser parte de ella!</p>
+
+      <h2 class="contact__h contact__h--mail reveal">Correo:</h2>
+      <a class="contact__row contact__row--mail reveal" href="mailto:norimori.studio@gmail.com"><img src="../assets/icons/contacto-correo.svg" alt="" width="349" height="394"><span>norimori.studio@gmail.com</span></a>
+
+      <h2 class="contact__h contact__h--place reveal" style="--d:.1s">Ubicación:</h2>
+      <a class="contact__row contact__row--place reveal" style="--d:.1s" href="https://maps.app.goo.gl/3g87uvo2tUC2ZPQ28?g_st=iw" target="_blank" rel="noopener"><img src="../assets/icons/contacto-ubicacion.svg" alt="" width="261" height="327"><span>San José, San Pedro, Costa Rica.</span></a>
+
+      <ul class="contact__social reveal" style="--d:.2s">
+        <!-- TODO: poner el link real de Facebook -->
+        <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/icons/contacto-facebook.svg" alt="" width="419" height="419"></a></li>
+        <li><a href="https://www.instagram.com/norimori_studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/icons/contacto-instagram.svg" alt="" width="419" height="419"></a></li>
+        <li><a href="https://wa.me/50686654665" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/icons/contacto-whatsapp.svg" alt="" width="419" height="419"></a></li>
+      </ul>
+
+      <!-- Formulario con Web3Forms (sin servidor). TODO: poner la access key real en el campo "access_key". -->
+      <form class="cform reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST" style="--d:.2s">
+        <input type="hidden" name="access_key" value="PEGAR_ACCESS_KEY_DE_WEB3FORMS">
+        <input type="hidden" name="from_name" value="NoriMori Studio (sitio web)">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <h2 class="cform__title">Enviar un Mensaje</h2>
+
+        <label class="cform__f cform__f--name"><span><img src="../assets/icons/estrella.svg" alt="">Nombre completo</span><input type="text" name="name" required autocomplete="name"></label>
+        <label class="cform__f cform__f--email"><span><img src="../assets/icons/estrella.svg" alt="">Correo Electrónico</span><input type="email" name="email" required autocomplete="email"></label>
+        <label class="cform__f cform__f--subject"><span><img src="../assets/icons/estrella.svg" alt="">Asunto</span><input type="text" name="subject" required></label>
+        <label class="cform__f cform__f--msg"><span><img src="../assets/icons/estrella.svg" alt="">Mensaje</span><textarea name="message" required></textarea></label>
+
+        <button class="cform__btn" type="submit">Enviar Mensaje</button>
+        <p class="cform__msg" role="status" aria-live="polite"></p>
+      </form>
+    </main>  </div>
+
+  <div class="nubes-wrap" aria-hidden="true"><img class="nubes" src="../assets/img/nubes-contacto.webp" alt="" width="1536" height="325"></div>
+  <footer class="footer" id="contacto">
+    <div class="footer__brand">
+      <img src="../assets/img/logo-lila-vertical.svg" alt="NoriMori" width="379" height="181">
+      <p class="footer__tagline">Diseño <img src="../assets/icons/estrella-crema.svg" alt=""> Creatividad <img src="../assets/icons/estrella-crema.svg" alt=""> Arte</p>
+    </div>
+
+    <img class="footer__sep footer__sep--1" src="../assets/icons/separador.svg" alt="">
+    <ul class="footer__links">
+      <li><img src="../assets/icons/estrella.svg" alt=""><a href="../sobre-mi/">Sobre Mí</a></li>
+      <li><img src="../assets/icons/estrella.svg" alt=""><a href="../proyectos/">Proyectos</a></li>
+      <li><img src="../assets/icons/estrella.svg" alt=""><a href="../contacto/">Contacto</a></li>
+    </ul>
+
+    <img class="footer__sep footer__sep--2" src="../assets/icons/separador.svg" alt="">
+    <div class="footer__place-col">
+      <h2>Ubicación</h2>
+      <a class="footer__place" href="https://maps.app.goo.gl/3g87uvo2tUC2ZPQ28?g_st=iw" target="_blank" rel="noopener" aria-label="Ver ubicación en Google Maps"><img src="../assets/icons/ubicacion.svg" alt=""><span>San José, San Pedro,<br>Costa Rica</span></a>
+    </div>
+
+    <img class="footer__sep footer__sep--3" src="../assets/icons/separador.svg" alt="">
+    <div class="footer__contact-col">
+      <h2>Contacto</h2>
+      <!-- TODO: poner el link real de Facebook -->
+      <ul class="footer__social">
+        <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/icons/facebook.svg" alt=""></a></li>
+        <li><a href="https://www.instagram.com/norimori_studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/icons/instagram.svg" alt=""></a></li>
+        <li><a href="https://wa.me/50686654665" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/icons/whatsapp.svg" alt=""></a></li>
+      </ul>
+    </div>
+
+    <p class="footer__legal">Políticas Términos y Condiciones</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

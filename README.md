@@ -1,16 +1,19 @@
-﻿# NoriMori · Nohelia
+# NoriMori · Nohelia
 
 Mini web tipo portafolio/CV. HTML + CSS puro, sin build.
 
 - `index.html` → Home
-- `sobre-mi.html` → Sobre mí
+- `sobre-mi/index.html` → Sobre mí (dirección: `/sobre-mi/`; `sobre-mi.html` solo redirige, por los enlaces viejos)
+- `proyectos/index.html` → Proyectos (4 tarjetas)
+- `proyectos/branding|ilustracion|arte|editorial/index.html` → cada portafolio, láminas en `assets/img/proyectos/<nombre>/NN.webp` (salen de los PDF)
+- `contacto/index.html` → Contacto (correo, ubicación y redes; sin formulario)
 - `css/styles.css` → todos los estilos (en escritorio replica el diseño de 1440px)
 - `js/main.js` → menú hamburguesa en celular
 
 ## Pendientes
 - [x] Ilustración del hero: en `index.html`, cambiar el `<span>Ilustración</span>` por un `<img>`.
 - [ ] Link de Facebook (footer de las 2 páginas). Instagram y WhatsApp ya están.
-- [ ] Página de Proyectos (por ahora los links van a `#`).
+- [x] Páginas de Proyectos y Contacto.
 
 ## Publicar gratis en GitHub Pages (con tu cuenta)
 1. Entrá a GitHub y creá un repositorio **público** nuevo (botón **New**).

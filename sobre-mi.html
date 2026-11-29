@@ -1,115 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sobre mí · NoriMori</title>
-  <meta name="description" content="Conocé a Nohelia, la mente y las manos detrás de NoriMori Studio.">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon.png">
-  <link rel="preload" href="assets/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/chicken-pie.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <title>NoriMori · Sobre mí</title>
+  <link rel="canonical" href="sobre-mi/">
+  <meta http-equiv="refresh" content="0; url=sobre-mi/">
+  <script>location.replace('sobre-mi/' + location.hash)</script>
 </head>
-<body class="page-sobre">
-  <div class="sheet">
-  <header class="header header--sobre">
-    <a class="header__logo" href="index.html" aria-label="NoriMori, inicio">
-      <img src="assets/img/logo-morado.svg" alt="NoriMori" width="527" height="107">
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-sobre">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="nav" id="nav-sobre" aria-label="Principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
-        <li><a href="#">Proyectos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
-
-    <main>
-      <section class="about">
-        <div class="about__photo anim-in anim-in--fade" style="--d:.1s">
-          <img class="foto" src="assets/img/foto-nohelia.jpg" alt="Foto de Nohelia" width="1086" height="1086">
-          <svg class="about__stars about__stars--tl" viewBox="2 2 75 90" aria-hidden="true"><polygon class="st" style="--sd:0.0s" points="53.662 39.612 34.384 36.709 25.666 54.146 22.47 34.914 3.192 32.011 20.495 23.029 17.299 3.797 31.189 17.477 48.491 8.495 39.773 25.932 53.662 39.612"/><polygon class="st" style="--sd:0.7s" points="75.487 17.802 64.596 21.832 60.566 32.722 56.537 21.832 45.646 17.802 56.537 13.772 60.566 2.882 64.596 13.772 75.487 17.802"/><polygon class="st" style="--sd:1.4s" points="39.544 72.36 27.911 76.664 23.606 88.298 19.302 76.664 7.668 72.36 19.302 68.055 23.606 56.422 27.911 68.055 39.544 72.36"/></svg>
-          <svg class="about__stars about__stars--br" viewBox="456 436 75 90" aria-hidden="true"><polygon class="st" style="--sd:1.2s" points="479.643 486.793 498.921 489.697 507.639 472.26 510.835 491.491 530.113 494.395 512.81 503.377 516.006 522.608 502.116 508.928 484.814 517.91 493.532 500.473 479.643 486.793"/><polygon class="st" style="--sd:1.9s" points="457.818 508.604 468.709 504.574 472.739 493.683 476.768 504.574 487.659 508.604 476.768 512.633 472.739 523.524 468.709 512.633 457.818 508.604"/><polygon class="st" style="--sd:2.6s" points="493.76 454.046 505.394 449.741 509.699 438.108 514.003 449.741 525.637 454.046 514.003 458.351 509.699 469.984 505.394 458.351 493.76 454.046"/></svg>
-        </div>
-        <h1 class="about__title anim-in" style="--d:.3s">
-          <span class="sr-only">Sobre mí</span>
-          <img src="assets/img/titulo-sobre-mi.svg" alt="" width="529" height="106">
-        </h1>
-        <div class="about__text anim-in" style="--d:.45s">
-          <p>Hola, soy Nohelia, la mente y las manos detrás de NoriMori Studio. <br class="d-br">Soy diseñadora gráfica e ilustradora. Me apasiona crear mundos <br class="d-br">visuales que combinen estética, emoción y funcionalidad.</p>
-          <p>Creo firmemente en el poder del arte para <br class="d-br">comunicar, conectar y transformar ideas en experiencias. <br class="d-br">Siempre estoy en busca de nuevos retos, inspiración <br class="d-br">y proyectos que me permitan seguir creciendo.</p>
-        </div>
-      </section>
-
-      <div class="divider reveal reveal--line" role="presentation"></div>
-
-      <div class="cols">
-        <section class="col col--skills">
-          <h2 class="reveal">Mis Habilidades</h2>
-          <ul class="skills">
-            <li class="reveal" style="--d:0.15s"><img src="assets/icons/estrella.svg" alt="">Diseño Gráfico</li>
-            <li class="reveal" style="--d:0.25s"><img src="assets/icons/estrella.svg" alt="">Ilustración Digital</li>
-            <li class="reveal" style="--d:0.35s"><img src="assets/icons/estrella.svg" alt="">Branding e Identidad Visual</li>
-            <li class="reveal" style="--d:0.45s"><img src="assets/icons/estrella.svg" alt="">Animación 2D</li>
-          </ul>
-        </section>
-
-        <section class="col col--tools">
-          <h2 class="reveal" style="--d:.15s">Herramientas que uso</h2>
-          <img class="tools reveal reveal--pop" style="--d:.3s" src="assets/img/herramientas.webp" alt="Illustrator, InDesign, Photoshop, Animate, Figma y Canva" width="600" height="849">
-        </section>
-
-        <section class="col col--cv cv">
-          <h2 class="reveal" style="--d:.3s">Descargar mi curriculum</h2>
-          <img class="cv__icon reveal" style="--d:.4s" src="assets/icons/cv.svg" alt="">
-          <p class="reveal" style="--d:.5s">Conoce más sobre mi <br>experiencia, formación <br>y proyectos</p>
-          <a class="btn reveal" style="--d:.6s" href="assets/cv/CV_Nohelia_Ramirez_Morales.pdf" download="CV_Nohelia_Ramirez_Morales.pdf"><svg viewBox="78 38 45 53" aria-hidden="true"><g fill="#d1a459"><polygon points="111.744 66.86 108.144 63.261 102.715 68.69 102.715 38.405 97.624 38.405 97.624 68.69 92.195 63.261 88.595 66.86 100.169 78.435 111.744 66.86"/><polygon points="117.223 85.118 83.116 85.118 83.116 74.835 78.025 74.835 78.025 90.209 122.314 90.209 122.314 74.835 117.223 74.835 117.223 85.118"/></g></svg>Descargar CV</a>
-        </section>
-      </div>
-    </main>
-  </div>
-
-  <footer class="footer" id="contacto">
-    <div class="footer__brand">
-      <img src="assets/img/logo-lila-vertical.svg" alt="NoriMori" width="379" height="181">
-      <p class="footer__tagline">Diseño <img src="assets/icons/estrella-crema.svg" alt=""> Creatividad <img src="assets/icons/estrella-crema.svg" alt=""> Arte</p>
-    </div>
-
-    <img class="footer__sep footer__sep--1" src="assets/icons/separador.svg" alt="">
-    <ul class="footer__links">
-      <li><img src="assets/icons/estrella.svg" alt=""><a href="sobre-mi.html">Sobre Mí</a></li>
-      <li><img src="assets/icons/estrella.svg" alt=""><a href="#">Proyectos</a></li>
-      <li><img src="assets/icons/estrella.svg" alt=""><a href="#contacto">Contacto</a></li>
-    </ul>
-
-    <img class="footer__sep footer__sep--2" src="assets/icons/separador.svg" alt="">
-    <div class="footer__place-col">
-      <h2>Ubicación</h2>
-      <a class="footer__place" href="https://maps.app.goo.gl/3g87uvo2tUC2ZPQ28?g_st=iw" target="_blank" rel="noopener" aria-label="Ver ubicación en Google Maps"><img src="assets/icons/ubicacion.svg" alt=""><span>San José, San Pedro,<br>Costa Rica</span></a>
-    </div>
-
-    <img class="footer__sep footer__sep--3" src="assets/icons/separador.svg" alt="">
-    <div class="footer__contact-col">
-      <h2>Contacto</h2>
-      <!-- TODO: poner el link real de Facebook -->
-      <ul class="footer__social">
-        <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt=""></a></li>
-        <li><a href="https://www.instagram.com/norimori_studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a></li>
-        <li><a href="https://wa.me/50686654665" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt=""></a></li>
-      </ul>
-    </div>
-
-    <p class="footer__legal">Políticas Términos y Condiciones</p>
-  </footer>
-
-  <script src="js/main.js"></script>
+<body>
+  <p><a href="sobre-mi/">Ir a Sobre mí</a></p>
 </body>
 </html>

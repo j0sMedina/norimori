@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arte Tradicional · NoriMori</title>
+  <meta name="description" content="Obras hechas a mano. Portafolio de NoriMori Studio.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/img/favicon.png">
+  <link rel="preload" href="../../assets/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/chicken-pie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="page-sobre page-proyecto">
+  <div class="sheet">
+  <header class="header header--sobre">
+    <a class="header__logo" href="../../" aria-label="NoriMori, inicio">
+      <img src="../../assets/img/logo-morado.svg" alt="NoriMori" width="527" height="107">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-pag">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav-pag" aria-label="Principal">
+      <ul>
+        <li><a href="../../">Inicio</a></li>
+        <li><a href="../../sobre-mi/">Sobre mí</a></li>
+        <li><a href="../../proyectos/" aria-current="page">Proyectos</a></li>
+        <li><a href="../../contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <main>
+      <section class="intro-page intro-page--proyecto">
+        <a class="back anim-in" href="../"><img src="../../assets/icons/flecha-dorada.svg" alt="" width="270" height="270">Proyectos</a>
+        <h1 class="ptitle ptitle--sm anim-in" style="--d:.15s">Arte Tradicional</h1>
+        <p class="psub anim-in" style="--d:.3s">Obras hechas a mano</p>
+      </section>
+      <ul class="laminas">
+      <li class="reveal"><img src="../../assets/img/proyectos/arte/01.webp" alt="Arte tradicional, lámina 1 de 5" width="1600" height="1165"></li>
+      <li class="reveal"><img src="../../assets/img/proyectos/arte/02.webp" alt="Arte tradicional, lámina 2 de 5" width="1600" height="1165"></li>
+      <li class="reveal"><img src="../../assets/img/proyectos/arte/03.webp" alt="Arte tradicional, lámina 3 de 5" width="1600" height="1165" loading="lazy"></li>
+      <li class="reveal"><img src="../../assets/img/proyectos/arte/04.webp" alt="Arte tradicional, lámina 4 de 5" width="1600" height="1165" loading="lazy"></li>
+      <li class="reveal"><img src="../../assets/img/proyectos/arte/05.webp" alt="Arte tradicional, lámina 5 de 5" width="1600" height="1165" loading="lazy"></li>
+      </ul>
+      <section class="cta reveal">
+        <h2>¿Te gustó lo que viste?</h2>
+        <p>Hablemos, me encantaría ser parte de tu próxima idea.</p>
+        <div class="cta__btns">
+          <a class="btn" href="../../contacto/">Contáctame</a>
+          <a class="btn btn--alt" href="../">Ver más proyectos</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="nubes-wrap" aria-hidden="true"><img class="nubes" src="../../assets/img/nubes-proyectos.webp" alt="" width="1536" height="532"></div>
+  <footer class="footer" id="contacto">
+    <div class="footer__brand">
+      <img src="../../assets/img/logo-lila-vertical.svg" alt="NoriMori" width="379" height="181">
+      <p class="footer__tagline">Diseño <img src="../../assets/icons/estrella-crema.svg" alt=""> Creatividad <img src="../../assets/icons/estrella-crema.svg" alt=""> Arte</p>
+    </div>
+
+    <img class="footer__sep footer__sep--1" src="../../assets/icons/separador.svg" alt="">
+    <ul class="footer__links">
+      <li><img src="../../assets/icons/estrella.svg" alt=""><a href="../../sobre-mi/">Sobre Mí</a></li>
+      <li><img src="../../assets/icons/estrella.svg" alt=""><a href="../../proyectos/">Proyectos</a></li>
+      <li><img src="../../assets/icons/estrella.svg" alt=""><a href="../../contacto/">Contacto</a></li>
+    </ul>
+
+    <img class="footer__sep footer__sep--2" src="../../assets/icons/separador.svg" alt="">
+    <div class="footer__place-col">
+      <h2>Ubicación</h2>
+      <a class="footer__place" href="https://maps.app.goo.gl/3g87uvo2tUC2ZPQ28?g_st=iw" target="_blank" rel="noopener" aria-label="Ver ubicación en Google Maps"><img src="../../assets/icons/ubicacion.svg" alt=""><span>San José, San Pedro,<br>Costa Rica</span></a>
+    </div>
+
+    <img class="footer__sep footer__sep--3" src="../../assets/icons/separador.svg" alt="">
+    <div class="footer__contact-col">
+      <h2>Contacto</h2>
+      <!-- TODO: poner el link real de Facebook -->
+      <ul class="footer__social">
+        <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../../assets/icons/facebook.svg" alt=""></a></li>
+        <li><a href="https://www.instagram.com/norimori_studio/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../assets/icons/instagram.svg" alt=""></a></li>
+        <li><a href="https://wa.me/50686654665" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../../assets/icons/whatsapp.svg" alt=""></a></li>
+      </ul>
+    </div>
+
+    <p class="footer__legal">Políticas Términos y Condiciones</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -42,6 +42,7 @@ if ('IntersectionObserver' in window) {
     if (ended) return; ended = true;
     root.classList.remove('intro-on');
     intro.remove();
+    window.dispatchEvent(new Event('intro:end'));
   };
   const reveal = () => {
     if (intro.classList.contains('intro--out') || intro.classList.contains('intro--fade')) return;
@@ -69,4 +70,67 @@ if ('IntersectionObserver' in window) {
   intro.addEventListener('click', () => { play(); reveal(); });
   window.addEventListener('keydown', () => { play(); reveal(); }, { once: true });
   window.addEventListener('pageshow', (e) => { if (e.persisted) finish(); });
+})();
+
+// URLs limpias: sin "index.html" ni "#contacto" en la barra de direcciones
+(() => {
+  const limpia = location.pathname.replace(/index\.html$/, '');
+  if (limpia !== location.pathname) history.replaceState(null, '', limpia + location.search + location.hash);
+
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ir = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth' });
+  };
+
+  // enlaces a un ancla de la misma página (ej. "Contacto"): bajan suave y no dejan "#..." en la URL
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    if (id) ir(id);          // "#" solo (enlaces pendientes): no hace nada
+  });
+
+  // si alguien entra con un enlace que ya trae "#contacto": baja y limpia la barra
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id) {
+    history.replaceState(null, '', location.pathname + location.search);
+    const bajar = () => ir(id);
+    if (document.documentElement.classList.contains('intro-on')) window.addEventListener('intro:end', bajar, { once: true });
+    else if (document.readyState === 'complete') bajar();
+    else window.addEventListener('load', bajar, { once: true });
+  }
+})();
+
+// Formulario de Contacto: se envía con Web3Forms (sin servidor propio)
+(() => {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const btn = form.querySelector('.cform__btn');
+  const msg = form.querySelector('.cform__msg');
+  const say = (text, kind) => { msg.textContent = text; msg.className = 'cform__msg' + (kind ? ' is-' + kind : ''); };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;      // antispam
+    if (/^PEGAR_/.test(form.elements.access_key.value)) {
+      say('El formulario todavía no está conectado. Escríbeme por WhatsApp o correo.', 'error');
+      return;
+    }
+    btn.disabled = true; say('Enviando…');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+      if (res.ok && data.success) { form.reset(); say('¡Mensaje enviado! Gracias, te respondo pronto.', 'ok'); }
+      else say('No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp.', 'error');
+    } catch (err) {
+      say('No se pudo enviar. Revisa tu conexión e intenta de nuevo.', 'error');
+    }
+    btn.disabled = false;
+  });
 })();
